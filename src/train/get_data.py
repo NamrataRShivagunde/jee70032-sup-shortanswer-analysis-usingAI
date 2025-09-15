@@ -128,7 +128,6 @@ def get_data_messages(data, questions, num_demo=0, demonstrations=None, inferenc
 
 
 def get_converted_data(data, question, tokenizer):
-    # Vijeta
     converted_data = {
         'text': [
             f'### Instruction: {INSTRUCTION} ### Question: {question} ### Answer: {entry["input"]} ### Annotated Answer: {entry["target"]}'
@@ -393,6 +392,5 @@ def get_data(tokenizer, path_read_data, train_data_name, percent=1): # for perce
         train_data, val_data = get_data_1287(tokenizer, path_read_data, percent)
     if train_data_name=="1287_val_fix": # this is for number of samples experiments, we keep val data same and only change #train samples
         train_data, val_data = get_data_1287_val_fix(tokenizer, path_read_data, percent)
-
 
     return train_data, val_data
