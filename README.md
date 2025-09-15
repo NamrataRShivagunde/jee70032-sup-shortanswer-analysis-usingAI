@@ -6,17 +6,21 @@ Link:  https://onlinelibrary.wiley.com/doi/abs/10.1002/jee.70032
 
 We support training and inference of LLM on the datasets used in the paper.
 
-Models supported:
+Models we used:
 
-* Mistral
+* mistralai/Mixtral-8x7B-Instruct-v0.1
 * Llama
-* Phi
+* microsoft/Phi-3.5-mini-instruct
 * GPT 3, 4
 
 
-The training and inference scripts are in `src/` 
+1. Install dependencies
 
-To train a model on a dataset use
+    pip install -r requirements.txt
+
+2. The training and inference scripts are in `src/` 
+
+2.1 To train a model on a dataset use
 
     accelerate launch --num_processes 1 finetune.py \
         --model_name [MODELNAME] \
@@ -47,3 +51,6 @@ e.g.
         --dataset_name 5703 \
         --output_dir output/trained_on_5703 \
         --save_steps 5
+
+To train and eval both using a same script use `finetune_eval.py` instead of `finetune.py`.
+
